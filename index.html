@@ -476,6 +476,17 @@
             .main { margin-left: 70px; padding: 20px; }
             .stats-grid { grid-template-columns: 1fr; }
         }
+        .table-card { overflow-x: auto; }
+        .toggle { width: 44px; height: 24px; border: none; border-radius: 12px; position: relative; cursor: pointer; background: var(--text-muted); }
+        .toggle::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: left 0.2s; }
+        .toggle.on { background: var(--accent-purple); }
+        .toggle.on::after { left: 22px; }
+        body.light { background: #e2e8f0; --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #475569; --glass-bg: rgba(255,255,255,0.75); --glass-border: rgba(15,23,42,0.15); }
+        body.light .sidebar { background: #fff; }
+        select option { color: #0f172a; }
+        @media (max-width: 768px) { .topbar, .page-header { flex-direction: column; align-items: flex-start; gap: 12px; } .topbar-actions, .page-header .actions { flex-wrap: wrap; } .search-box input { width: 120px; } }
+        .main, .stats-grid > *, .charts-grid > *, .two-col > * { min-width: 0; }
+        @media (max-width: 1200px) { .charts-grid, .two-col { grid-template-columns: minmax(0, 1fr); } }
     </style>
 </head>
 <body>
@@ -518,7 +529,7 @@
         <div class="nav-item" onclick="showScreen('history', this)">
             <i data-lucide="history"></i>
             <span>Stock History</span>
-            <span class="badge">12</span>
+            <span class="badge" id="history-badge">3</span>
         </div>
         <div class="nav-item" onclick="showScreen('reports', this)">
             <i data-lucide="bar-chart-3"></i>
@@ -530,7 +541,7 @@
         </div>
 
         <div class="sidebar-footer">
-            <div class="user-profile">
+            <div class="user-profile" onclick="showScreen('settings', document.querySelectorAll('.nav-item')[7])">
                 <div class="user-avatar">SA</div>
                 <div class="user-info">
                     <h4>Syeda Arooj</h4>
@@ -615,9 +626,9 @@
                     <div class="card-header">
                         <h3>Inventory Overview</h3>
                         <div class="actions">
-                            <button class="mini-btn active" onclick="updateChart('week')">Week</button>
-                            <button class="mini-btn" onclick="updateChart('month')">Month</button>
-                            <button class="mini-btn" onclick="updateChart('year')">Year</button>
+                            <button class="mini-btn active" onclick="updateChart('week', this)">Week</button>
+                            <button class="mini-btn" onclick="updateChart('month', this)">Month</button>
+                            <button class="mini-btn" onclick="updateChart('year', this)">Year</button>
                         </div>
                     </div>
                     <div class="chart-container">
@@ -801,6 +812,7 @@
                     <p>Manage your product inventory</p>
                 </div>
                 <div class="actions">
+                    <div class="search-box"><input id="product-search" type="text" placeholder="Search products..." oninput="renderProductsTable(this.value)"></div>
                     <button class="btn btn-ghost" onclick="filterProductsPrompt()"><i data-lucide="filter"></i> Filter</button>
                     <button class="btn btn-primary" onclick="openAddProductModal()"><i data-lucide="plus"></i> Add Product</button>
                 </div>
@@ -1059,20 +1071,16 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255,255,255,0.04); border-radius: 12px;">
                         <div>
                             <h4 style="font-size: 0.9rem; margin-bottom: 4px;">Dark Mode</h4>
-                            <p style="font-size: 0.75rem; color: var(--text-muted);">Currently enabled</p>
+                            <p style="font-size: 0.75rem; color: var(--text-muted);" id="dark-text">Currently enabled</p>
                         </div>
-                        <div style="width: 44px; height: 24px; background: var(--accent-purple); border-radius: 12px; position: relative; cursor: pointer;">
-                            <div style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; right: 2px;"></div>
-                        </div>
+                        <button class="toggle on" aria-label="Dark mode" onclick="toggleDark(this)"></button>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255,255,255,0.04); border-radius: 12px;">
                         <div>
                             <h4 style="font-size: 0.9rem; margin-bottom: 4px;">Notifications</h4>
-                            <p style="font-size: 0.75rem; color: var(--text-muted);">Low stock alerts enabled</p>
+                            <p style="font-size: 0.75rem; color: var(--text-muted);" id="notify-text">Low stock alerts enabled</p>
                         </div>
-                        <div style="width: 44px; height: 24px; background: var(--accent-green); border-radius: 12px; position: relative; cursor: pointer;">
-                            <div style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; right: 2px;"></div>
-                        </div>
+                        <button class="toggle on" aria-label="Notifications" onclick="toggleNotifications(this)"></button>
                     </div>
                 </div>
             </div>
@@ -1131,7 +1139,7 @@
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         if (element) element.classList.add('active');
         // Re-init lucide icons
-        lucide.createIcons();
+        window.lucide && lucide.createIcons();
         // Load screen data
         if (screenId === 'products') renderProductsTable();
         if (screenId === 'categories') renderCategoriesTable();
@@ -1217,15 +1225,15 @@
     }
 
     // ============ RENDER HISTORY ============
-    function renderHistoryTable() {
+    function renderHistoryTable(rows = history) {
         const tbody = document.getElementById('history-table-body');
         if (!tbody) return;
-        tbody.innerHTML = history.map(h => `
+        tbody.innerHTML = rows.map(h => `
             <tr>
                 <td>${h.date}</td>
                 <td>${h.product}</td>
                 <td><span class="chip ${h.type === 'IN' ? 'green' : h.type === 'OUT' ? 'orange' : 'blue'}">${h.type}</span></td>
-                <td>${h.type === 'IN' || h.type === 'ADJUSTMENT' ? '+' : '-'}${h.qty}</td>
+                <td>${h.type === 'OUT' || h.qty < 0 ? '-' : '+'}${Math.abs(h.qty)}</td>
                 <td>${h.ref}</td>
                 <td>${h.reason}</td>
             </tr>
@@ -1234,10 +1242,14 @@
 
     // ============ FILTER ============
     function filterProducts(value) {
-        renderProductsTable(value);
         if (document.getElementById('screen-dashboard').classList.contains('active')) {
             showScreen('products', document.querySelectorAll('.nav-item')[1]);
         }
+        renderProductsTable(value);
+        document.querySelector('#screen-dashboard .search-box input').value = '';
+        const box = document.getElementById('product-search');
+        if (box.value !== value) box.value = value;
+        box.focus();
     }
 
     function filterProductsPrompt() {
@@ -1246,20 +1258,10 @@
     }
 
     function filterHistoryPrompt() {
-        const term = prompt("Filter by type (IN/OUT/ADJUSTMENT):");
-        if (!term) return;
-        const tbody = document.getElementById('history-table-body');
-        const filtered = history.filter(h => h.type.toLowerCase() === term.toLowerCase());
-        tbody.innerHTML = filtered.map(h => `
-            <tr>
-                <td>${h.date}</td>
-                <td>${h.product}</td>
-                <td><span class="chip ${h.type === 'IN' ? 'green' : h.type === 'OUT' ? 'orange' : 'blue'}">${h.type}</span></td>
-                <td>${h.type === 'IN' || h.type === 'ADJUSTMENT' ? '+' : '-'}${h.qty}</td>
-                <td>${h.ref}</td>
-                <td>${h.reason}</td>
-            </tr>
-        `).join('');
+        const term = prompt("Filter by type (IN / OUT / ADJUSTMENT). Leave empty to show all:");
+        if (term === null) return;
+        const t = term.trim().toUpperCase();
+        renderHistoryTable(t ? history.filter(h => h.type === t) : history);
     }
 
     // ============ STOCK ACTIONS ============
@@ -1274,7 +1276,7 @@
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 5px;">Quantity</label>
-                    <input id="stock-qty" type="number" value="1" min="1" style="width: 100%; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 0.85rem;">
+                    <input id="stock-qty" type="number" value="1" step="1" style="width: 100%; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 0.85rem;">
                 </div>
                 <div>
                     <label style="font-size: 0.8rem; color: var(--text-secondary); display: block; margin-bottom: 5px;">Reason</label>
@@ -1288,9 +1290,13 @@
     function applyStockAction(type) {
         const pid = parseInt(document.getElementById('stock-product').value);
         const qty = parseInt(document.getElementById('stock-qty').value);
-        const reason = document.getElementById('stock-reason').value || `${type} action`;
+        const reason = document.getElementById('stock-reason').value.replace(/[<>"]/g, '') || `${type} action`;
         const product = products.find(p => p.id === pid);
         if (!product) return;
+        if (!Number.isInteger(qty) || qty === 0 || (type !== 'ADJUST' && qty < 0)) {
+            alert('Please enter a valid quantity');
+            return;
+        }
 
         if (type === 'IN') {
             product.stock += qty;
@@ -1345,6 +1351,7 @@
         if (stockOutCount) stockOutCount.textContent = outStock;
         const stockTotalUnits = document.getElementById('stock-total-units');
         if (stockTotalUnits) stockTotalUnits.textContent = totalStock.toLocaleString();
+        updateDashboard();
     }
 
     // ============ MODAL ============
@@ -1352,7 +1359,7 @@
         document.getElementById('modal-title').textContent = title;
         document.getElementById('modal-content').innerHTML = content;
         document.getElementById('modal-overlay').style.display = 'flex';
-        lucide.createIcons();
+        window.lucide && lucide.createIcons();
     }
 
     function closeModal() {
@@ -1405,14 +1412,16 @@
     }
 
     function addProduct() {
-        const name = document.getElementById('new-product-name').value.trim();
+        const name = document.getElementById('new-product-name').value.trim().replace(/[<>"]/g, '');
         if (!name) { alert('Please enter product name'); return; }
-        const category = document.getElementById('new-product-category').value;
-        const supplier = document.getElementById('new-product-supplier').value;
-        const purchase = parseFloat(document.getElementById('new-product-purchase').value) || 0;
-        const selling = parseFloat(document.getElementById('new-product-selling').value) || 0;
-        const stock = parseInt(document.getElementById('new-product-stock').value) || 0;
-        const reorder = parseInt(document.getElementById('new-product-reorder').value) || 5;
+        const category = document.getElementById('new-product-category').value.replace(/[<>"]/g, '');
+        const supplier = document.getElementById('new-product-supplier').value.replace(/[<>"]/g, '');
+        const purchase = parseFloat(document.getElementById('new-product-purchase').value.replace(/[<>"]/g, '')) || 0;
+        const selling = parseFloat(document.getElementById('new-product-selling').value.replace(/[<>"]/g, '')) || 0;
+        const stock = parseInt(document.getElementById('new-product-stock').value.replace(/[<>"]/g, '')) || 0;
+        const reorder = parseInt(document.getElementById('new-product-reorder').value.replace(/[<>"]/g, '')) || 5;
+
+        if (purchase < 0 || selling < 0 || stock < 0 || reorder < 0) { alert('Prices and quantities cannot be negative'); return; }
 
         const product = {
             id: nextProductId++,
@@ -1453,9 +1462,9 @@
     }
 
     function addCategory() {
-        const name = document.getElementById('new-category-name').value.trim();
+        const name = document.getElementById('new-category-name').value.trim().replace(/[<>"]/g, '');
         if (!name) { alert('Please enter category name'); return; }
-        const desc = document.getElementById('new-category-desc').value.trim() || 'No description';
+        const desc = document.getElementById('new-category-desc').value.trim().replace(/[<>"]/g, '') || 'No description';
 
         categories.push({ id: nextCategoryId++, name: name, description: desc, products: 0 });
         closeModal();
@@ -1489,11 +1498,11 @@
     }
 
     function addSupplier() {
-        const name = document.getElementById('new-supplier-name').value.trim();
+        const name = document.getElementById('new-supplier-name').value.trim().replace(/[<>"]/g, '');
         if (!name) { alert('Please enter supplier name'); return; }
-        const contact = document.getElementById('new-supplier-contact').value.trim() || 'N/A';
-        const phone = document.getElementById('new-supplier-phone').value.trim() || 'N/A';
-        const email = document.getElementById('new-supplier-email').value.trim() || 'N/A';
+        const contact = document.getElementById('new-supplier-contact').value.trim().replace(/[<>"]/g, '') || 'N/A';
+        const phone = document.getElementById('new-supplier-phone').value.trim().replace(/[<>"]/g, '') || 'N/A';
+        const email = document.getElementById('new-supplier-email').value.trim().replace(/[<>"]/g, '') || 'N/A';
 
         suppliers.push({ id: nextSupplierId++, name: name, contact: contact, phone: phone, email: email, products: 0 });
         closeModal();
@@ -1561,23 +1570,53 @@
         });
     }
 
-    function updateChart(period) {
+    function updateChart(period, button) {
+        button.parentElement.querySelectorAll('.mini-btn').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        if (!mainChart) return;
         const data = chartData[period];
-        if (mainChart) {
-            mainChart.data.labels = data.labels;
-            mainChart.data.datasets[0].data = data.in;
-            mainChart.data.datasets[1].data = data.out;
-            mainChart.update();
-        }
-        document.querySelectorAll('.mini-btn').forEach(b => b.classList.remove('active'));
-        event.target.classList.add('active');
+        mainChart.data.labels = data.labels;
+        mainChart.data.datasets[0].data = data.in;
+        mainChart.data.datasets[1].data = data.out;
+        mainChart.update();
+    }
+
+    // ============ SETTINGS ============
+    function toggleDark(button) {
+        const on = button.classList.toggle('on');
+        document.body.classList.toggle('light', !on);
+        document.getElementById('dark-text').textContent = on ? 'Currently enabled' : 'Currently disabled';
+    }
+
+    function toggleNotifications(button) {
+        const on = button.classList.toggle('on');
+        document.getElementById('notify-text').textContent = on ? 'Low stock alerts enabled' : 'Low stock alerts disabled';
+        document.getElementById('low-stock-list').style.display = on ? '' : 'none';
+        document.querySelector('.icon-btn .dot').style.display = on ? '' : 'none';
+    }
+
+    // ============ DASHBOARD LISTS ============
+    function updateDashboard() {
+        const low = products.filter(p => p.stock <= p.reorder);
+        document.getElementById('low-stock-list').innerHTML = low.map(p => `
+            <div class="alert-item">
+                <div class="alert-icon">!</div>
+                <div class="alert-text"><h4>${p.name}</h4><p>Only ${p.stock} units left (Reorder: ${p.reorder})</p></div>
+                <div class="alert-count">${p.stock}</div>
+            </div>`).join('') || '<p>No low stock items.</p>';
+        document.getElementById('activity-list').innerHTML = history.slice(0, 4).map(h => `
+            <div class="timeline-item">
+                <div class="timeline-content"><h4>Stock ${h.type} – ${h.product}</h4><p>${h.reason} • ${h.date}</p></div>
+            </div>`).join('');
+        document.getElementById('history-badge').textContent = history.length;
     }
 
     // ============ INIT ============
     window.addEventListener('DOMContentLoaded', () => {
-        lucide.createIcons();
-        initMainChart();
+        window.lucide && lucide.createIcons();
         updateStats();
+        if (!window.Chart) return;
+        initMainChart();
 
         // Doughnut Chart
         new Chart(document.getElementById('doughnutChart'), {
