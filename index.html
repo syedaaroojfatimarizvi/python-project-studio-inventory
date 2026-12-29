@@ -1082,6 +1082,7 @@
                         </div>
                         <button class="toggle on" aria-label="Notifications" onclick="toggleNotifications(this)"></button>
                     </div>
+                    <button class="btn btn-ghost" onclick="resetData()" style="align-self: flex-start;">Reset sample data</button>
                 </div>
             </div>
         </div>
@@ -1131,6 +1132,29 @@
     let nextProductId = 6;
     let nextCategoryId = 4;
     let nextSupplierId = 3;
+
+    // ============ SAVE / LOAD (stays after reload, in this browser) ============
+    const STORE = 'inventory-demo-v1';
+    let settings = { dark: true, notify: true };
+
+    function saveData() {
+        try {
+            localStorage.setItem(STORE, JSON.stringify({ products, categories, suppliers, history, nextProductId, nextCategoryId, nextSupplierId, settings }));
+        } catch (e) { console.warn('Could not save data', e); }
+    }
+
+    function loadData() {
+        try {
+            const d = JSON.parse(localStorage.getItem(STORE));
+            if (d) ({ products, categories, suppliers, history, nextProductId, nextCategoryId, nextSupplierId, settings } = d);
+        } catch (e) { console.warn('Could not load data', e); }
+    }
+
+    function resetData() {
+        if (!confirm('Delete your changes and restore the sample data?')) return;
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        location.reload();
+    }
 
     // ============ NAVIGATION ============
     function showScreen(screenId, element) {
@@ -1363,6 +1387,7 @@
     }
 
     function closeModal() {
+        saveData();
         document.getElementById('modal-overlay').style.display = 'none';
     }
 
@@ -1586,6 +1611,8 @@
         const on = button.classList.toggle('on');
         document.body.classList.toggle('light', !on);
         document.getElementById('dark-text').textContent = on ? 'Currently enabled' : 'Currently disabled';
+        settings.dark = on;
+        saveData();
     }
 
     function toggleNotifications(button) {
@@ -1593,6 +1620,8 @@
         document.getElementById('notify-text').textContent = on ? 'Low stock alerts enabled' : 'Low stock alerts disabled';
         document.getElementById('low-stock-list').style.display = on ? '' : 'none';
         document.querySelector('.icon-btn .dot').style.display = on ? '' : 'none';
+        settings.notify = on;
+        saveData();
     }
 
     // ============ DASHBOARD LISTS ============
@@ -1614,6 +1643,9 @@
     // ============ INIT ============
     window.addEventListener('DOMContentLoaded', () => {
         window.lucide && lucide.createIcons();
+        loadData();
+        if (!settings.dark) toggleDark(document.querySelector('[aria-label="Dark mode"]'));
+        if (!settings.notify) toggleNotifications(document.querySelector('[aria-label="Notifications"]'));
         updateStats();
         if (!window.Chart) return;
         initMainChart();
