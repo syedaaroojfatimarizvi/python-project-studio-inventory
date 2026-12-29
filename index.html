@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System – Premium Dashboard</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-deeper: #16162a;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.1);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-lavender: #a78bfa;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #fb923c;
+            --accent-green: #34d399;
+            --accent-red: #f87171;
+            --accent-blue: #60a5fa;
+            --accent-yellow: #fbbf24;
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16162a 50%, #1e1e3a 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Background decorative blobs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            width: 260px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-lavender));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .sidebar-brand .logo i {
+            color: #fff;
+            width: 22px;
+            height: 22px;
+        }
+
+        .sidebar-brand .brand-text h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sidebar-brand .brand-text span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-section-title {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 15px 12px 8px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--glass-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--accent-lavender);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .nav-item.active i {
+            color: var(--accent-lavender);
+        }
+
+        .nav-item i {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item:hover i {
+            transform: translateX(2px);
+        }
+
+        .nav-item .badge {
+            margin-left: auto;
+            background: rgba(251, 146, 60, 0.2);
+            color: var(--accent-orange);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-profile:hover {
+            background: var(--glass-hover);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .user-info h4 {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .user-info span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main {
+            flex: 1;
+            margin-left: 260px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 9px 14px;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent-lavender);
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+        }
+
+        .search-box i {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            width: 200px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--glass-hover);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn i {
+            width: 18px;
+            height: 18px;
+        }
+
+        .icon-btn .dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            border: 2px solid var(--bg-dark);
+        }
+
+        /* ============ SCREENS ============ */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============ GLASS CARDS ============ */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .glass-deep {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            box-shadow: var(--shadow-deep);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -30%;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.15;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.25;
+        }
+
+        .stat-card.blue::before { background: var(--accent-blue); }
+        .stat-card.green::before { background: var(--accent-green); }
+        .stat-card.orange::before { background: var(--accent-orange); }
+        .stat-card.purple::before { background: var(--accent-purple); }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-icon i {
+            width: 22px;
+            height: 22px;
+        }
+
+        .stat-card.blue .stat-icon i { color: var(--accent-blue); }
+        .stat-card.green .stat-icon i { color: var(--accent-green); }
+        .stat-card.orange .stat-icon i { color: var(--accent-orange); }
+        .stat-card.purple .stat-icon i { color: var(--accent-purple); }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .stat-trend.up {
+            color: var(--accent-green);
+            background: rgba(52, 211, 153, 0.12);
+        }
+
+        .stat-trend.down {
+            color: var(--accent-red);
+            background: rgba(248, 113, 113, 0.12);
+        }
+
+        .stat-trend i {
+            width: 12px;
+            height: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-spark {
+            margin-top: 12px;
+            height: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ CHARTS ============ */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .chart-card {
+            padding: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-header .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .mini-btn:hover, .mini-btn.active {
+            background: rgba(167, 139, 250, 0.2);
+            color: var(--accent-lavender);
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 220px;
+        }
+
+        /* ============ TABLES ============ */
+        .table-card {
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .modern-table thead th {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modern-table tbody td {
+            padding: 14px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+        }
+
+        .modern-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .modern-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .modern-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-thumb {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.3), rgba(139, 92, 246, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-lavender);
+        }
+
+        .product-cell .name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .product-cell .sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .chip.green {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--accent-green);
+        }
+
+        .chip.red {
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--accent-red);
+        }
+
+        .chip.orange {
+            background: rgba(251, 146, 60, 0.15);
+            color: var(--accent-orange);
+        }
+
+        .chip.blue {
+            background: rgba(96, 165, 250, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .chip.purple {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--accent-lavender);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.green { background: var(--accent-green); }
+        .progress-fill.orange { background: var(--accent-orange); }
+        .progress-fill.red { background: var(--accent-red); }
+
+        /* ============ TWO COLUMN LAYOUT ============ */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        /* ============ ACTIVITY TIMELINE ============ */
+        .timeline {
+            padding: 22px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-icon {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .timeline-icon i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .timeline-icon.in i { color: var(--accent-green); }
+        .timeline-icon.out i { color: var(--accent-orange); }
+        .timeline-icon.adj i { color: var(--accent-blue); }
+
+        .timeline-content h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timeline-content p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ============ LOW STOCK ALERTS ============ */
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(248, 113, 113, 0.06);
+            border: 1px solid rgba(248, 113, 113, 0.15);
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .alert-item:hover {
+            background: rgba(248, 113, 113, 0.1);
+            transform: translateX(3px);
+        }
+
+        .alert-item .alert-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(248, 113, 113, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-red);
+        }
+
+        .alert-item .alert-icon i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .alert-item .alert-text h4 {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .alert-item .alert-text p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .alert-item .alert-count {
+            margin-left: auto;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-lavender));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--glass-hover);
+            color: var(--text-primary);
+        }
+
+        .btn i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ============ PAGE HEADER ============ */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .page-header .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .sidebar-brand .brand-text, .nav-item span, .nav-section-title, .user-info { display: none; }
+            .main { margin-left: 70px; padding: 20px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo"><i data-lucide="boxes"></i></div>
+            <div class="brand-text">
+                <h2>Inventory</h2>
+                <span>Management</span>
+            </div>
+        </div>
+
+        <div class="nav-section-title">Main</div>
+        <div class="nav-item active" onclick="showScreen('dashboard', this)">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('products', this)">
+            <i data-lucide="package"></i>
+            <span>Products</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('categories', this)">
+            <i data-lucide="folder-tree"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('stock', this)">
+            <i data-lucide="warehouse"></i>
+            <span>Stock Management</span>
+        </div>
+
+        <div class="nav-section-title">Operations</div>
+        <div class="nav-item" onclick="showScreen('suppliers', this)">
+            <i data-lucide="truck"></i>
+            <span>Suppliers</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('history', this)">
+            <i data-lucide="history"></i>
+            <span>Stock History</span>
+            <span class="badge">12</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('reports', this)">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Reports</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('settings', this)">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">SA</div>
+                <div class="user-info">
+                    <h4>Syeda Arooj</h4>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main">
+
+        <!-- ============ DASHBOARD SCREEN ============ -->
+        <div class="screen active" id="screen-dashboard">
+
+            <div class="topbar">
+                <div>
+                    <h1>Welcome back, Syeda 👋</h1>
+                    <p class="subtitle">Here's what's happening with your inventory today</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search products...">
+                    </div>
+                    <div class="icon-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="dot"></span>
+                    </div>
+                    <div class="icon-btn">
+                        <i data-lucide="plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="glass stat-card blue">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="package"></i></div>
+                        <div class="stat-trend up"><i data-lucide="trending-up"></i> +12%</div>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-spark"><canvas id="spark1"></canvas></div>
+                </div>
+
+                <div class="glass stat-card green">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="boxes"></i></div>
+                        <div class="stat-trend up"><i data-lucide="trending-up"></i> +8%</div>
+                    </div>
+                    <div class="stat-value">2,847</div>
+                    <div class="stat-label">Total Stock</div>
+                    <div class="stat-spark"><canvas id="spark2"></canvas></div>
+                </div>
+
+                <div class="glass stat-card orange">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="alert-triangle"></i></div>
+                        <div class="stat-trend down"><i data-lucide="trending-down"></i> -3%</div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Low Stock Items</div>
+                    <div class="stat-spark"><canvas id="spark3"></canvas></div>
+                </div>
+
+                <div class="glass stat-card purple">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-trend up"><i data-lucide="trending-up"></i> +18%</div>
+                    </div>
+                    <div class="stat-value">Rs. 4.2M</div>
+                    <div class="stat-label">Inventory Value</div>
+                    <div class="stat-spark"><canvas id="spark4"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="glass chart-card">
+                    <div class="card-header">
+                        <h3>Inventory Overview</h3>
+                        <div class="actions">
+                            <button class="mini-btn active">Week</button>
+                            <button class="mini-btn">Month</button>
+                            <button class="mini-btn">Year</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass chart-card">
+                    <div class="card-header">
+                        <h3>Category Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column -->
+            <div class="two-col">
+                <!-- Low Stock Alerts -->
+                <div class="glass" style="padding: 22px;">
+                    <div class="card-header">
+                        <h3>Low Stock Alerts</h3>
+                        <button class="mini-btn">View All</button>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon"><i data-lucide="alert-circle"></i></div>
+                        <div class="alert-text">
+                            <h4>Laptop – Dell XPS 15</h4>
+                            <p>Only 3 units left (Reorder: 5)</p>
+                        </div>
+                        <div class="alert-count">3</div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon"><i data-lucide="alert-circle"></i></div>
+                        <div class="alert-text">
+                            <h4>Mouse – Logitech MX</h4>
+                            <p>Only 8 units left (Reorder: 10)</p>
+                        </div>
+                        <div class="alert-count">8</div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-icon"><i data-lucide="alert-circle"></i></div>
+                        <div class="alert-text">
+                            <h4>Keyboard – Mechanical</h4>
+                            <p>Only 2 units left (Reorder: 5)</p>
+                        </div>
+                        <div class="alert-count">2</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="glass timeline">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <button class="mini-btn">View All</button>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon in"><i data-lucide="arrow-down-to-line"></i></div>
+                        <div class="timeline-content">
+                            <h4>Stock IN – Laptop</h4>
+                            <p>+5 units from Tech Supplies • 2 min ago</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon out"><i data-lucide="arrow-up-from-line"></i></div>
+                        <div class="timeline-content">
+                            <h4>Stock OUT – Mouse</h4>
+                            <p>-2 units sold to Ahmed Ali • 15 min ago</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon adj"><i data-lucide="sliders-horizontal"></i></div>
+                        <div class="timeline-content">
+                            <h4>Stock Adjustment – Rice Bag</h4>
+                            <p>+10 units (damaged items) • 1 hour ago</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon in"><i data-lucide="arrow-down-to-line"></i></div>
+                        <div class="timeline-content">
+                            <h4>Stock IN – Keyboard</h4>
+                            <p>+20 units from Tech Supplies • 3 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Selling Products -->
+            <div class="glass table-card">
+                <div class="card-header">
+                    <h3>Top Selling Products</h3>
+                    <button class="mini-btn">View All</button>
+                </div>
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Sold</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">L</div>
+                                    <div>
+                                        <div class="name">Laptop – Dell XPS 15</div>
+                                        <div class="sub">SKU: PRD-001</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip purple">Electronics</span></td>
+                            <td>Rs. 95,000</td>
+                            <td>45</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div class="progress-bar"><div class="progress-fill orange" style="width:30%"></div></div>
+                                    <span>3 left</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">M</div>
+                                    <div>
+                                        <div class="name">Mouse – Logitech MX</div>
+                                        <div class="sub">SKU: PRD-002</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip purple">Electronics</span></td>
+                            <td>Rs. 1,500</td>
+                            <td>120</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div class="progress-bar"><div class="progress-fill green" style="width:80%"></div></div>
+                                    <span>8 left</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">R</div>
+                                    <div>
+                                        <div class="name">Rice Bag – Basmati</div>
+                                        <div class="sub">SKU: PRD-003</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip green">Groceries</span></td>
+                            <td>Rs. 2,500</td>
+                            <td>89</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <div class="progress-bar"><div class="progress-fill green" style="width:60%"></div></div>
+                                    <span>30 left</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ============ PRODUCTS SCREEN ============ -->
+        <div class="screen" id="screen-products">
+            <div class="page-header">
+                <div>
+                    <h2>Products</h2>
+                    <p>Manage your product inventory</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-ghost"><i data-lucide="filter"></i> Filter</button>
+                    <button class="btn btn-primary"><i data-lucide="plus"></i> Add Product</button>
+                </div>
+            </div>
+
+            <div class="glass table-card">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Supplier</th>
+                            <th>Purchase</th>
+                            <th>Selling</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">L</div>
+                                    <div>
+                                        <div class="name">Laptop – Dell XPS 15</div>
+                                        <div class="sub">PRD-001</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip purple">Electronics</span></td>
+                            <td>Tech Supplies</td>
+                            <td>Rs. 80,000</td>
+                            <td>Rs. 95,000</td>
+                            <td>3</td>
+                            <td><span class="chip orange">Low Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">M</div>
+                                    <div>
+                                        <div class="name">Mouse – Logitech MX</div>
+                                        <div class="sub">PRD-002</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip purple">Electronics</span></td>
+                            <td>Tech Supplies</td>
+                            <td>Rs. 1,000</td>
+                            <td>Rs. 1,500</td>
+                            <td>8</td>
+                            <td><span class="chip orange">Low Stock</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-thumb">R</div>
+                                    <div>
+                                        <div class="name">Rice Bag – Basmati</div>
+                                        <div class="sub">PRD-003</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="chip green">Groceries</span></td>
+                            <td>Fresh Foods</td>
+                            <td>Rs. 2,000</td>
+                            <td>Rs. 2,500</td>
+                            <td>30</td>
+                            <td><span class="chip green">In Stock</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ CATEGORIES SCREEN ============ -->
+        <div class="screen" id="screen-categories">
+            <div class="page-header">
+                <div>
+                    <h2>Categories</h2>
+                    <p>Organize your products into categories</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary"><i data-lucide="plus"></i> Add Category</button>
+                </div>
+            </div>
+
+            <div class="glass table-card">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Products</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1</td>
+                            <td><span class="chip purple">Electronics</span></td>
+                            <td>Electronic items and gadgets</td>
+                            <td>45</td>
+                        </tr>
+                        <tr>
+                            <td>#2</td>
+                            <td><span class="chip green">Groceries</span></td>
+                            <td>Food items and daily needs</td>
+                            <td>32</td>
+                        </tr>
+                        <tr>
+                            <td>#3</td>
+                            <td><span class="chip blue">Stationery</span></td>
+                            <td>Office and school supplies</td>
+                            <td>28</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ SUPPLIERS SCREEN ============ -->
+        <div class="screen" id="screen-suppliers">
+            <div class="page-header">
+                <div>
+                    <h2>Suppliers</h2>
+                    <p>Manage your product suppliers</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary"><i data-lucide="plus"></i> Add Supplier</button>
+                </div>
+            </div>
+
+            <div class="glass table-card">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Supplier</th>
+                            <th>Contact</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Products</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1</td>
+                            <td><strong>Tech Supplies</strong></td>
+                            <td>Ali Khan</td>
+                            <td>0300-1234567</td>
+                            <td>ali@techsupplies.com</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>#2</td>
+                            <td><strong>Fresh Foods</strong></td>
+                            <td>Sara Ahmed</td>
+                            <td>0300-9876543</td>
+                            <td>sara@freshfoods.com</td>
+                            <td>18</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ STOCK SCREEN ============ -->
+        <div class="screen" id="screen-stock">
+            <div class="page-header">
+                <div>
+                    <h2>Stock Management</h2>
+                    <p>View and adjust stock levels</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-ghost"><i data-lucide="arrow-down-to-line"></i> Stock IN</button>
+                    <button class="btn btn-ghost"><i data-lucide="arrow-up-from-line"></i> Stock OUT</button>
+                    <button class="btn btn-primary"><i data-lucide="sliders"></i> Adjust</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="glass stat-card blue">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="package"></i></div>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">In Stock</div>
+                </div>
+                <div class="glass stat-card orange">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="alert-triangle"></i></div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Low Stock</div>
+                </div>
+                <div class="glass stat-card purple">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="x-circle"></i></div>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Out of Stock</div>
+                </div>
+                <div class="glass stat-card green">
+                    <div class="stat-header">
+                        <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+                    </div>
+                    <div class="stat-value">2,847</div>
+                    <div class="stat-label">Total Units</div>
+                </div>
+            </div>
+
+            <div class="glass table-card">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Current Stock</th>
+                            <th>Reorder Level</th>
+                            <th>Status</th>
+                            <th>Progress</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Laptop – Dell XPS 15</strong></td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td><span class="chip orange">Low Stock</span></td>
+                            <td><div class="progress-bar"><div class="progress-fill orange" style="width:30%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mouse – Logitech MX</strong></td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td><span class="chip orange">Low Stock</span></td>
+                            <td><div class="progress-bar"><div class="progress-fill orange" style="width:50%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rice Bag – Basmati</strong></td>
+                            <td>30</td>
+                            <td>5</td>
+                            <td><span class="chip green">In Stock</span></td>
+                            <td><div class="progress-bar"><div class="progress-fill green" style="width:90%"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ HISTORY SCREEN ============ -->
+        <div class="screen" id="screen-history">
+            <div class="page-header">
+                <div>
+                    <h2>Stock History</h2>
+                    <p>Track all stock movements</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-ghost"><i data-lucide="filter"></i> Filter</button>
+                    <button class="btn btn-ghost"><i data-lucide="download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="glass table-card">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Reference</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-12-29 10:30</td>
+                            <td>Laptop – Dell XPS 15</td>
+                            <td><span class="chip green">IN</span></td>
+                            <td>+5</td>
+                            <td>PUR-1</td>
+                            <td>Purchase from Tech Supplies</td>
+                        </tr>
+                        <tr>
+                            <td>2026-12-29 09:15</td>
+                            <td>Mouse – Logitech MX</td>
+                            <td><span class="chip orange">OUT</span></td>
+                            <td>-2</td>
+                            <td>SALE-1</td>
+                            <td>Sale to Ahmed Ali</td>
+                        </tr>
+                        <tr>
+                            <td>2026-12-28 18:45</td>
+                            <td>Rice Bag – Basmati</td>
+                            <td><span class="chip blue">ADJUSTMENT</span></td>
+                            <td>+10</td>
+                            <td>ADJ-3</td>
+                            <td>Damaged items</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ============ REPORTS SCREEN ============ -->
+        <div class="screen" id="screen-reports">
+            <div class="page-header">
+                <div>
+                    <h2>Reports</h2>
+                    <p>Analytics and insights</p>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-ghost"><i data-lucide="download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="glass chart-card">
+                    <div class="card-header">
+                        <h3>Sales Trend</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass chart-card">
+                    <div class="card-header">
+                        <h3>Top Categories</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topCatChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ SETTINGS SCREEN ============ -->
+        <div class="screen" id="screen-settings">
+            <div class="page-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your application preferences</p>
+                </div>
+            </div>
+            <div class="glass" style="padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Application Settings</h3>
+                <p style="color: var(--text-secondary);">Settings module – manage preferences, notifications, and user profile.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Navigation
+    function showScreen(screenId, element) {
+        // Hide all screens
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        // Show selected screen
+        document.getElementById('screen-' + screenId).classList.add('active');
+        // Update active nav item
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    // ============ CHARTS ============
+    const chartDefaults = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 10 } } },
+            y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } }
+        }
+    };
+
+    // Main Inventory Chart
+    const mainCtx = document.getElementById('mainChart').getContext('2d');
+    const gradient1 = mainCtx.createLinearGradient(0, 0, 0, 220);
+    gradient1.addColorStop(0, 'rgba(167, 139, 250, 0.4)');
+    gradient1.addColorStop(1, 'rgba(167, 139, 250, 0)');
+
+    new Chart(mainCtx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Stock IN',
+                data: [120, 190, 150, 220, 180, 250, 210],
+                borderColor: '#a78bfa',
+                backgroundColor: gradient1,
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#a78bfa',
+                pointBorderColor: '#1a1a2e',
+                pointBorderWidth: 2,
+                pointRadius: 4
+            }, {
+                label: 'Stock OUT',
+                data: [80, 120, 100, 150, 130, 180, 160],
+                borderColor: '#fb923c',
+                borderWidth: 2,
+                tension: 0.4,
+                fill: false,
+                pointBackgroundColor: '#fb923c',
+                pointBorderColor: '#1a1a2e',
+                pointBorderWidth: 2,
+                pointRadius: 4
+            }]
+        },
+        options: chartDefaults
+    });
+
+    // Doughnut Chart
+    new Chart(document.getElementById('doughnutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Electronics', 'Groceries', 'Stationery', 'Other'],
+            datasets: [{
+                data: [45, 30, 15, 10],
+                backgroundColor: ['#a78bfa', '#34d399', '#fb923c', '#60a5fa'],
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#94a3b8',
+                        font: { size: 11 },
+                        padding: 12,
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                }
+            }
+        }
+    });
+
+    // Sales Chart (Reports)
+    new Chart(document.getElementById('salesChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Sales',
+                data: [12000, 19000, 15000, 25000, 22000, 30000],
+                backgroundColor: 'rgba(167, 139, 250, 0.6)',
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, ticks: { color: '#64748b' } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } }
+            }
+        }
+    });
+
+    // Top Categories Chart
+    new Chart(document.getElementById('topCatChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Electronics', 'Groceries', 'Stationery'],
+            datasets: [{
+                data: [45, 32, 28],
+                backgroundColor: ['#a78bfa', '#34d399', '#fb923c'],
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                y: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+
+    // Sparkline charts
+    function createSparkline(id, data, color) {
+        const ctx = document.getElementById(id).getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.map((_, i) => i),
+                datasets: [{
+                    data: data,
+                    borderColor: color,
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: false,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: false },
+                    y: { display: false }
+                }
+            }
+        });
+    }
+
+    createSparkline('spark1', [10, 15, 12, 18, 22, 20, 25], '#60a5fa');
+    createSparkline('spark2', [20, 18, 22, 25, 28, 26, 30], '#34d399');
+    createSparkline('spark3', [12, 10, 15, 13, 12, 14, 12], '#fb923c');
+    createSparkline('spark4', [15, 20, 18, 25, 30, 28, 35], '#a78bfa');
+</script>
+
+</body>
+</html>
