@@ -1,0 +1,9 @@
+[
+    {
+        "purchase_id": 1,
+        "supplier_id": 1,
+        "purchase_date": "2026-12-28 23:57:04",
+        "total_amount": 400000.0,
+        "status": "COMPLETED"
+    }
+]

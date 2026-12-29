@@ -1,0 +1,18 @@
+[
+    {
+        "supplier_id": 1,
+        "supplier_name": "Tech Supplies",
+        "contact_person": "Ali Khan",
+        "phone": "03001234567",
+        "email": "ali@techsupplies.com",
+        "address": "Karachi"
+    },
+    {
+        "supplier_id": 2,
+        "supplier_name": "Fresh Foods",
+        "contact_person": "Sara Ahmed",
+        "phone": "03009876543",
+        "email": "sara@freshfoods.com",
+        "address": "Lahore"
+    }
+]

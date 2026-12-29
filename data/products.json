@@ -1,0 +1,35 @@
+[
+    {
+        "product_id": 1,
+        "product_name": "Laptop",
+        "category_id": 1,
+        "supplier_id": 1,
+        "purchase_price": 80000.0,
+        "selling_price": 95000.0,
+        "quantity": 3,
+        "reorder_level": 3,
+        "created_date": "2026-12-28 23:40:54"
+    },
+    {
+        "product_id": 2,
+        "product_name": "Mouse",
+        "category_id": 1,
+        "supplier_id": 1,
+        "purchase_price": 1000.0,
+        "selling_price": 1500.0,
+        "quantity": 45,
+        "reorder_level": 10,
+        "created_date": "2026-12-29 00:05:03"
+    },
+    {
+        "product_id": 3,
+        "product_name": "Rice Bag",
+        "category_id": 2,
+        "supplier_id": 2,
+        "purchase_price": 2000.0,
+        "selling_price": 2500.0,
+        "quantity": 30,
+        "reorder_level": 5,
+        "created_date": "2026-12-29 00:06:16"
+    }
+]

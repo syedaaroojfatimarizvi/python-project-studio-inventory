@@ -1,0 +1,12 @@
+[
+    {
+        "category_id": 1,
+        "category_name": "Electronics",
+        "description": "Updated electronics description"
+    },
+    {
+        "category_id": 2,
+        "category_name": "Groceries",
+        "description": "Food Items"
+    }
+]

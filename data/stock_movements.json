@@ -1,0 +1,38 @@
+[
+    {
+        "movement_id": 1,
+        "product_id": 1,
+        "movement_type": "IN",
+        "quantity": 5,
+        "reference_id": "PUR-1",
+        "movement_date": "2026-12-28 23:57:04",
+        "reason": "Purchase from Tech Supplies"
+    },
+    {
+        "movement_id": 2,
+        "product_id": 1,
+        "movement_type": "OUT",
+        "quantity": 2,
+        "reference_id": "SALE-1",
+        "movement_date": "2026-12-29 00:07:36",
+        "reason": "Sale to Ahmed Ali"
+    },
+    {
+        "movement_id": 3,
+        "product_id": 2,
+        "movement_type": "OUT",
+        "quantity": 5,
+        "reference_id": "SALE-1",
+        "movement_date": "2026-12-29 00:07:36",
+        "reason": "Sale to Ahmed Ali"
+    },
+    {
+        "movement_id": 4,
+        "product_id": 1,
+        "movement_type": "ADJUSTMENT",
+        "quantity": 10,
+        "reference_id": "ADJ-1",
+        "movement_date": "2026-12-29 06:44:02",
+        "reason": "Damaged items"
+    }
+]
