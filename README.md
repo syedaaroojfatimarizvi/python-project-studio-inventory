@@ -8,7 +8,7 @@
 
 <br>
 
-[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
+[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/?v=3)
 
 ### 📂 [**Source Code**](https://github.com/syedaaroojfatimarizvi/python-project-studio-inventory)
 
@@ -28,7 +28,7 @@
 
 <br><br>
 
-[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
+[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/?v=3)
 
 </div>
 
@@ -38,7 +38,7 @@
 
 | Link | Description |
 |------|-------------|
-| 🚀 [**Live Preview**](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/) | View the glassmorphism UI |
+| 🚀 [**Live Preview**](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/?v=3) | View the glassmorphism UI |
 | 📂 [**Source Code**](https://github.com/syedaaroojfatimarizvi/python-project-studio-inventory) | GitHub repository |
 | 🗄️ [**ER Diagram**](database_design/inventory_erd.png) | Database design |
 | 📸 [**Screenshots**](screenshots/) | All 43 screenshots |
