@@ -4,20 +4,17 @@
 
 **A complete menu-driven retail inventory management application built with Python, SQLite, and JSON.**
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![JSON](https://img.shields.io/badge/JSON-Data-000000?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+![Python](assets/badge-python.svg) ![SQLite](assets/badge-sqlite.svg) ![JSON](assets/badge-json.svg) ![License](assets/badge-license.svg)
 
 <br>
 
-[![Open Live Preview](live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
+[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
 
 ### 📂 [**Source Code**](https://github.com/syedaaroojfatimarizvi/python-project-studio-inventory)
 
 <br>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=200&section=header&text=Inventory%20Management%20System&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=35" width="100%"/>
+<img src="assets/header.svg" alt="Inventory Management System" width="100%"/>
 
 </div>
 
@@ -31,7 +28,7 @@
 
 <br><br>
 
-[![Open Live Preview](live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
+[![Open Live Preview](assets/live-preview.svg)](https://syedaaroojfatimarizvi.github.io/python-project-studio-inventory/)
 
 </div>
 
@@ -57,23 +54,22 @@ This application manages categories, suppliers, products, purchases, sales, and 
 ## 3. System Features
 
 ### 📁 Category Management
-<img src="https://img.shields.io/badge/-Add/View/Search/Update/Delete-8b5cf6?style=flat-square" alt="CRUD"/>
-<img src="https://img.shields.io/badge/-FK_Validation-ef4444?style=flat-square" alt="FK"/>
+
+![Category Management](assets/category.svg)
 
 - Add, view, search, update, and delete categories
 - Delete only if no products are associated (FK validation)
 
 ### 🏭 Supplier Management
-<img src="https://img.shields.io/badge/-Add/View/Search/Update/Delete-8b5cf6?style=flat-square" alt="CRUD"/>
-<img src="https://img.shields.io/badge/-FK_Validation-ef4444?style=flat-square" alt="FK"/>
+
+![Supplier Management](assets/supplier.svg)
 
 - Add, view, search, update, and delete suppliers
 - Delete only if not referenced by products or purchases
 
 ### 📦 Product Management
-<img src="https://img.shields.io/badge/-Add/View/Search/Update/Delete-8b5cf6?style=flat-square" alt="CRUD"/>
-<img src="https://img.shields.io/badge/-Price_Validation-f59e0b?style=flat-square" alt="Price"/>
-<img src="https://img.shields.io/badge/-Stock_Validation-10b981?style=flat-square" alt="Stock"/>
+
+![Product Management](assets/product.svg)
 
 - Add, view, search, update, and delete products
 - Assign to existing category and supplier (FK validation)
@@ -81,9 +77,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - Prevent deletion if transaction history exists
 
 ### 🛒 Purchase Management
-<img src="https://img.shields.io/badge/-Multi_Item-8b5cf6?style=flat-square" alt="Multi"/>
-<img src="https://img.shields.io/badge/-Stock_IN-10b981?style=flat-square" alt="Stock IN"/>
-<img src="https://img.shields.io/badge/-Movement_Record-f59e0b?style=flat-square" alt="Movement"/>
+
+![Purchase Management](assets/purchase.svg)
 
 - Create purchase with multiple items
 - Auto-calculate subtotals and total
@@ -92,9 +87,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - View purchase history and details
 
 ### 💰 Sales Management
-<img src="https://img.shields.io/badge/-Stock_Check-ef4444?style=flat-square" alt="Stock Check"/>
-<img src="https://img.shields.io/badge/-Receipt-8b5cf6?style=flat-square" alt="Receipt"/>
-<img src="https://img.shields.io/badge/-Stock_OUT-10b981?style=flat-square" alt="Stock OUT"/>
+
+![Sales Management](assets/sales.svg)
 
 - Create sale with customer name
 - Stock check before processing
@@ -104,9 +98,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - Display sale receipt
 
 ### 📊 Stock Management
-<img src="https://img.shields.io/badge/-Low_Stock-f59e0b?style=flat-square" alt="Low Stock"/>
-<img src="https://img.shields.io/badge/-Out_of_Stock-ef4444?style=flat-square" alt="Out"/>
-<img src="https://img.shields.io/badge/-Movement_History-8b5cf6?style=flat-square" alt="History"/>
+
+![Stock Management](assets/stock.svg)
 
 - View current stock
 - Manual adjustment with reason
@@ -115,8 +108,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - Movement history per product
 
 ### 🔗 Reports
-<img src="https://img.shields.io/badge/-SQL_JOINs-8b5cf6?style=flat-square" alt="JOIN"/>
-<img src="https://img.shields.io/badge/-Combined_Data-10b981?style=flat-square" alt="Combined"/>
+
+![Reports](assets/reports.svg)
 
 - Product + Category + Supplier join
 - Purchase + Supplier + Items + Products join
@@ -125,9 +118,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - Relationship queries (products by category/supplier, purchases by supplier, items in sale, transactions by product)
 
 ### ⚡ Filtering and Sorting
-<img src="https://img.shields.io/badge/-Filter_by_Category-8b5cf6?style=flat-square" alt="Filter"/>
-<img src="https://img.shields.io/badge/-Filter_by_Price-f59e0b?style=flat-square" alt="Price"/>
-<img src="https://img.shields.io/badge/-Sort_by_Name-10b981?style=flat-square" alt="Sort"/>
+
+![Filtering and Sorting](assets/filter.svg)
 
 - Filter products by category, supplier, price range, stock status
 - Filter transactions by type, product, date
@@ -135,9 +127,8 @@ This application manages categories, suppliers, products, purchases, sales, and 
 - Sort purchases and sales by date or total
 
 ### 📈 Analytics
-<img src="https://img.shields.io/badge/-Inventory_Report-8b5cf6?style=flat-square" alt="Inventory"/>
-<img src="https://img.shields.io/badge/-Supplier_Report-10b981?style=flat-square" alt="Supplier"/>
-<img src="https://img.shields.io/badge/-Sales_Report-f59e0b?style=flat-square" alt="Sales"/>
+
+![Analytics](assets/analytics.svg)
 
 - Inventory report (totals, values, low/out stock, highest/lowest priced)
 - Supplier report (products per supplier, purchases per supplier, highest value)
