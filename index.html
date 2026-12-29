@@ -278,12 +278,13 @@ body.dark-mode .chip.orange { color: #f0c2a2; } body.dark-mode .chip.blue { colo
 <body>
 
 <div class="app">
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <div class="logo"><i data-lucide="boxes"></i></div>
-            <div class="brand-text"><h2>Inventory</h2><span>Management</span></div>
-        </div>
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo"><i data-lucide="boxes"></i></div>
+        <div class="brand-text"><h2>Inventory</h2><span>Management</span></div>
+    </div>
 
+    <div class="sidebar-scroll">
         <div class="nav-section-title">Main</div>
         <div class="nav-item active" onclick="showScreen('dashboard', this)"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></div>
         <div class="nav-item" onclick="showScreen('products', this)"><i data-lucide="package"></i><span>Products</span></div>
@@ -297,14 +298,15 @@ body.dark-mode .chip.orange { color: #f0c2a2; } body.dark-mode .chip.blue { colo
         <div class="nav-item" onclick="showScreen('history', this)"><i data-lucide="history"></i><span>Stock History</span><span class="badge" id="history-badge">3</span></div>
         <div class="nav-item" onclick="showScreen('reports', this)"><i data-lucide="bar-chart-3"></i><span>Reports</span></div>
         <div class="nav-item" onclick="showScreen('settings', this)"><i data-lucide="settings"></i><span>Settings</span></div>
+    </div>
 
-        <div class="sidebar-footer">
-            <div class="user-profile" onclick="showScreen('settings', document.querySelectorAll('.nav-item')[9])">
-                <div class="user-avatar">SA</div>
-                <div class="user-info"><h4>Syeda Arooj</h4><span>Administrator</span></div>
-            </div>
+    <div class="sidebar-footer">
+        <div class="user-profile" onclick="showScreen('settings', document.querySelectorAll('.nav-item')[9])">
+            <div class="user-avatar">SA</div>
+            <div class="user-info"><h4>Syeda Arooj</h4><span>Administrator</span></div>
         </div>
-    </aside>
+    </div>
+</aside>
 
     <main class="main">
         <div class="screen active" id="screen-dashboard">
